@@ -1842,14 +1842,14 @@ select:
       # Sets specific wake word probabilities computed for each particular model
       # Note probability cutoffs are set as a quantized uint8 value, each comment has the corresponding floating point cutoff
       # False Accepts per Hour values are tested against all units and channels from the Dinner Party Corpus.
-      # These cutoffs apply only to the specific model included in the firmware: chepukha@v1
+      # These cutoffs apply only to the specific model included in the firmware: chepukha@v2 (sliding_window_size=8)
       lambda: |-
         if (x == "Slightly sensitive") {
-          id(chepukha).set_probability_cutoff(240);     // 0.94 -> 0.000 FAPH on Ru Golos, 0.375 on DipCo (Manifest's default)
+          id(chepukha).set_probability_cutoff(232);     // 0.91 -> 0.40 FAPH on Ru Golos, 0.75 on DipCo (Manifest's default)
         } else if (x == "Moderately sensitive") {
-          id(chepukha).set_probability_cutoff(205);     // 0.80 -> 0.000 FAPH on Ru Golos, 0.563 on DipCo
+          id(chepukha).set_probability_cutoff(215);     // 0.84 -> 0.40 FAPH on Ru Golos, 1.12 on DipCo
         } else if (x == "Very sensitive") {
-          id(chepukha).set_probability_cutoff(165);     // 0.65 -> 0.400 FAPH on Ru Golos, 1.125 on DipCo
+          id(chepukha).set_probability_cutoff(190);     // 0.75 -> 1.60 FAPH on Ru Golos, 3.75 on DipCo
         }
 
 voice_assistant:
